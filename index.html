@@ -1,136 +1,225 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CampusMate - LBRCE</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+  <title>Student Connect</title>
+  <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
-<header>
-    <div class="college-brand">
-        <img src="images.jpg" alt="LBRCE Logo">
-        <div>
-            <h2>LBRCE</h2>
-            <p>Lakireddy Bali Reddy College of Engineering</p>
-        </div>
-    </div>
-
-    <div class="brand">🎓 CampusMate</div>
+  <!-- Navigation -->
+  <header>
+    <h2>🎓 Student Connect</h2>
 
     <nav>
-        <button onclick="showPage('home')">Home</button>
-        <button onclick="showPage('announcements')">Announcements</button>
-        <button onclick="showPage('timings')">Timings</button>
-        <button onclick="showPage('lostfound')">Lost & Found</button>
+      <button onclick="showPage('home')">Home</button>
+      <button onclick="showPage('announcements')">
+        Announcements
+      </button>
+      <button onclick="showPage('login')">Login</button>
+      <button onclick="showPage('register')">
+        Register
+      </button>
     </nav>
-</header>
+  </header>
 
-<main>
-    <section id="home" class="page">
-        <div class="hero">
-            <div class="hero-content">
-                <h1>Welcome to <span>CampusMate</span></h1>
-                <p>Your one-stop platform for college updates,
-                announcements, timings and lost items.</p>
+  <!-- Home Page -->
+  <section id="home" class="page active">
 
-                <button class="primary"
-                onclick="showPage('lostfound')">
-                    Lost & Found →
-                </button>
+    <div class="hero">
+      <h1>Welcome to Student Connect 🎓</h1>
 
-                <button class="outline"
-                onclick="showPage('announcements')">
-                    Explore
-                </button>
-            </div>
+      <p>
+        Your one-stop platform for college updates,
+        announcements, and daily activities.
+      </p>
 
-            <div class="hero-image"></div>
-        </div>
+      <button onclick="showPage('register')">
+        Get Started →
+      </button>
+    </div>
 
-        <div class="features">
-            <div class="feature purple"
-            onclick="showPage('announcements')">
-                <h2>📢 Announcements</h2>
-                <p>Check the latest college notices and events.</p>
-            </div>
+    <div class="features">
 
-            <div class="feature blue"
-            onclick="showPage('timings')">
-                <h2>📅 Class Timings</h2>
-                <p>View class schedules and college timings.</p>
-            </div>
+      <div class="card">
+        <h2>📢 College Announcements</h2>
+        <p>Check important college notices and events.</p>
+        <button onclick="showPage('announcements')">
+          View Announcements
+        </button>
+      </div>
 
-            <div class="feature purple"
-            onclick="showPage('lostfound')">
-                <h2>🔍 Lost & Found</h2>
-                <p>Report lost items or find belongings.</p>
-            </div>
-        </div>
-    </section>
+      <div class="card">
+        <h2>🔐 Student Login</h2>
+        <p>Access your student dashboard.</p>
+        <button onclick="showPage('login')">
+          Login
+        </button>
+      </div>
 
-    <section id="announcements" class="page hidden">
-        <h1>📢 Announcements</h1>
-        <div class="panel">
-            <p>No announcements posted yet.</p>
-        </div>
-    </section>
+      <div class="card">
+        <h2>📝 Registration</h2>
+        <p>Explore the student registration form.</p>
+        <button onclick="showPage('register')">
+          Register
+        </button>
+      </div>
 
-    <section id="timings" class="page hidden">
-        <h1>📅 College Timings</h1>
-        <div class="panel">
-            <p>College: 9:00 AM – 4:30 PM</p>
-            <p>Class schedules can be added here.</p>
-        </div>
-    </section>
+    </div>
+  </section>
 
-    <section id="lostfound" class="page hidden">
-        <h1>🔍 Lost & Found</h1>
+  <!-- Registration Page -->
+  <section id="register" class="page">
 
-        <div class="panel">
-            <h2>Report an Item</h2>
+    <div class="form-box">
+      <h2>Student Registration</h2>
 
-            <form id="itemForm">
-                <input id="itemName"
-                placeholder="Item name" required>
+      <form id="registerForm">
 
-                <select id="itemType" required>
-                    <option value="Lost">Lost Item</option>
-                    <option value="Found">Found Item</option>
-                </select>
+        <input
+          type="text"
+          id="name"
+          placeholder="Enter your name"
+          autocomplete="name"
+          required
+        >
 
-                <input id="location"
-                placeholder="Location on campus" required>
+        <input
+          type="email"
+          id="registerEmail"
+          placeholder="Enter college email"
+          autocomplete="email"
+          required
+        >
 
-                <textarea id="description"
-                placeholder="Item description" required></textarea>
+        <input
+          type="password"
+          id="registerPassword"
+          placeholder="Create password"
+          autocomplete="new-password"
+          minlength="8"
+          required
+        >
 
-                <input id="contact"
-                placeholder="Contact method (optional)">
+        <button type="submit">Register</button>
+      </form>
 
-                <button class="primary" type="submit">
-                    Submit Report
-                </button>
-            </form>
-        </div>
+      <p id="registerMessage" role="status"></p>
 
-        <div class="panel">
-            <h2>Reported Items</h2>
+      <p>
+        Already have an account?
+        <a href="#login" onclick="showPage('login')">
+          Login
+        </a>
+      </p>
+    </div>
+  </section>
 
-            <input id="search"
-            placeholder="Search items...">
+  <!-- Login Page -->
+  <section id="login" class="page">
 
-            <div id="itemList"></div>
-        </div>
-    </section>
-</main>
+    <div class="form-box">
+      <h2>Student Login</h2>
 
-<footer>
-    <p>© 2026 CampusMate | LBRCE</p>
-</footer>
+      <form id="loginForm">
 
-<script src="script.js"></script>
+        <input
+          type="email"
+          id="loginEmail"
+          placeholder="Enter email"
+          autocomplete="email"
+          required
+        >
+
+        <input
+          type="password"
+          id="loginPassword"
+          placeholder="Enter password"
+          autocomplete="current-password"
+          required
+        >
+
+        <button type="submit">Login</button>
+      </form>
+
+      <p id="loginMessage" role="status"></p>
+
+      <p>
+        New student?
+        <a href="#register" onclick="showPage('register')">
+          Register
+        </a>
+      </p>
+    </div>
+  </section>
+
+  <!-- Announcements Page -->
+  <section id="announcements" class="page">
+
+    <h1>📢 College Announcements</h1>
+
+    <div class="announcement">
+
+      <h3>📚 Academic Updates</h3>
+      <p>
+        Important academic notices will appear here.
+      </p>
+
+    </div>
+
+    <div class="announcement">
+
+      <h3>🎉 College Events</h3>
+      <p>
+        Information about upcoming college events.
+      </p>
+
+    </div>
+
+    <div class="announcement">
+
+      <h3>📅 Examination Notices</h3>
+      <p>
+        Examination schedules and related announcements.
+      </p>
+
+    </div>
+
+    <p class="demo-note">
+      These are sample announcements, not official notices.
+    </p>
+  </section>
+
+  <!-- Student Dashboard -->
+  <section id="dashboard" class="page">
+
+    <h1>🎓 Student Dashboard</h1>
+
+    <h2 id="welcomeStudent">Welcome, Student!</h2>
+
+    <div class="card">
+      <h3>📢 College Announcements</h3>
+
+      <p>Check the latest college updates.</p>
+
+      <button onclick="showPage('announcements')">
+        View Announcements
+      </button>
+    </div>
+
+    <button onclick="logout()">Logout</button>
+
+  </section>
+
+  <footer>
+    <p>© Student Connect | College Project</p>
+  </footer>
+
+  <script src="script.js"></script>
+
 </body>
 </html>
