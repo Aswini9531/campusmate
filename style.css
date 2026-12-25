@@ -1,104 +1,243 @@
+
 * {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
 body {
-  background: white;
-  font-family: Arial, sans-serif;
+    font-family: Arial, sans-serif;
+    background: #f8f7ff;
+    color: #101044;
 }
 
-.website {
-  position: relative;
-  width: 100%;
-  max-width: 1536px;
-  margin: auto;
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+    background: white;
+    padding: 18px 4%;
+    box-shadow: 0 3px 12px #00000012;
 }
 
-.background {
-  display: block;
-  width: 100%;
-  height: auto;
+.college-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
 }
 
-.hotspot {
-  position: absolute;
-  display: block;
-  cursor: pointer;
-  border-radius: 10px;
+.college-brand img {
+    width: 75px;
+    height: 75px;
+    object-fit: contain;
 }
 
-.hotspot:focus-visible {
-  outline: 3px solid #ff9900;
-  outline-offset: 2px;
+.college-brand h2 {
+    font-size: 30px;
+    color: #101044;
 }
 
-/* Navigation */
-
-.home {
-  left: 55.4%;
-  top: 4.8%;
-  width: 6.5%;
-  height: 5%;
+.college-brand p {
+    font-size: 13px;
+    max-width: 210px;
 }
 
-.announcements {
-  left: 63.5%;
-  top: 4.8%;
-  width: 11%;
-  height: 5%;
+.brand {
+    font-size: 32px;
+    font-weight: bold;
+    color: #5421dc;
 }
 
-.timings {
-  left: 75.5%;
-  top: 4.8%;
-  width: 6%;
-  height: 5%;
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
 }
 
-.login {
-  left: 83.2%;
-  top: 4.8%;
-  width: 6.5%;
-  height: 5%;
+button {
+    border: none;
+    cursor: pointer;
+    padding: 12px 18px;
+    border-radius: 10px;
+    font-size: 16px;
+    transition: 0.3s;
 }
 
-.register {
-  left: 90.2%;
-  top: 4.8%;
-  width: 8%;
-  height: 5%;
+nav button {
+    background: white;
+    color: #171343;
 }
 
-/* Hero Buttons */
-
-.get-started {
-  left: 5.1%;
-  top: 49.5%;
-  width: 15.5%;
-  height: 6.3%;
+nav button:hover {
+    background: #ede5ff;
+    color: #5421dc;
 }
 
-.hero-register {
-  left: 22.2%;
-  top: 49.5%;
-  width: 11.8%;
-  height: 6.3%;
+.hero {
+    display: flex;
+    align-items: center;
+    min-height: 430px;
+    background: linear-gradient(135deg, #f4efff, #e0d4ff);
+    overflow: hidden;
 }
 
-/* Feature Cards */
-
-.announcement-card {
-  left: 3.5%;
-  top: 66.8%;
-  width: 45.8%;
-  height: 20%;
+.hero-content {
+    flex: 1;
+    padding: 45px 5%;
 }
 
-.timings-card {
-  left: 50.8%;
-  top: 66.8%;
-  width: 45.8%;
-  height: 20%;
+.hero h1 {
+    font-size: clamp(40px, 5vw, 76px);
+    line-height: 1.1;
+}
+
+.hero h1 span {
+    color: #5521e8;
+    display: block;
+}
+
+.hero p {
+    font-size: 20px;
+    line-height: 1.6;
+    margin: 20px 0;
+}
+
+.hero-image {
+    flex: 1.3;
+    align-self: stretch;
+    min-height: 350px;
+    background: url("campus.jpg") center center / cover;
+    border-radius: 50% 0 0 50%;
+    border-left: 12px solid #a16aff;
+}
+
+.primary {
+    background: #5421e8;
+    color: white;
+    margin: 5px 0;
+}
+
+.primary:hover {
+    background: #3912ad;
+    transform: translateY(-2px);
+}
+
+.outline {
+    background: transparent;
+    color: #5421e8;
+    border: 2px solid #5421e8;
+    margin: 5px;
+}
+
+.features {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    padding: 30px 4%;
+}
+
+.feature {
+    padding: 28px;
+    border-radius: 18px;
+    cursor: pointer;
+    transition: transform 0.3s;
+}
+
+.feature:hover {
+    transform: translateY(-6px);
+}
+
+.feature h2 {
+    margin-bottom: 12px;
+}
+
+.feature p {
+    line-height: 1.5;
+}
+
+.purple {
+    background: #e9e0ff;
+}
+
+.blue {
+    background: #dcefff;
+}
+
+.page:not(#home) {
+    padding: 30px 5%;
+}
+
+.panel {
+    background: white;
+    padding: 24px;
+    border-radius: 16px;
+    margin: 20px 0;
+    box-shadow: 0 4px 15px #0000000d;
+}
+
+input, textarea, select {
+    display: block;
+    width: 100%;
+    padding: 13px;
+    margin: 12px 0;
+    border: 1px solid #c9c4dd;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+.item-card {
+    padding: 18px;
+    border: 1px solid #ddd5f5;
+    border-radius: 12px;
+    margin: 12px 0;
+    background: #f9f7ff;
+    overflow-wrap: anywhere;
+}
+
+.item-card p {
+    margin-top: 7px;
+}
+
+.hidden {
+    display: none;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    background: #5421e8;
+    color: white;
+    margin-top: 20px;
+}
+
+@media (max-width: 850px) {
+    header {
+        flex-direction: column;
+    }
+
+    .hero {
+        flex-direction: column;
+    }
+
+    .hero-image {
+        width: 100%;
+        min-height: 230px;
+        border-radius: 0;
+        border: none;
+    }
+
+    .features {
+        grid-template-columns: 1fr;
+    }
+
+    nav {
+        justify-content: center;
+    }
 }
