@@ -1,636 +1,104 @@
-
-/* ==============================
-   GLOBAL STYLING
-============================== */
-
 * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-html {
-    scroll-behavior: smooth;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
 body {
-    font-family: Arial, Helvetica, sans-serif;
-    background: #ffffff;
-    color: #101044;
-    overflow-x: hidden;
+  background: white;
+  font-family: Arial, sans-serif;
 }
 
-
-/* ==============================
-   HEADER / NAVIGATION
-============================== */
-
-.header {
-    width: 100%;
-    min-height: 105px;
-    padding: 10px 28px;
-
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 18px;
-
-    background: #ffffff;
-    position: relative;
-    z-index: 10;
+.website {
+  position: relative;
+  width: 100%;
+  max-width: 1536px;
+  margin: auto;
 }
 
-.college-brand {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    flex-shrink: 0;
+.background {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
-.college-brand img {
-    width: 94px;
-    height: 88px;
-    object-fit: contain;
+.hotspot {
+  position: absolute;
+  display: block;
+  cursor: pointer;
+  border-radius: 10px;
 }
 
-.college-info h2 {
-    font-size: 27px;
-    color: #101044;
-    font-weight: 800;
-    margin-bottom: 3px;
+.hotspot:focus-visible {
+  outline: 3px solid #ff9900;
+  outline-offset: 2px;
 }
 
-.college-info p {
-    font-size: 12px;
-    line-height: 1.35;
-    font-weight: 600;
+/* Navigation */
+
+.home {
+  left: 55.4%;
+  top: 4.8%;
+  width: 6.5%;
+  height: 5%;
 }
 
-.brand-divider {
-    width: 2px;
-    height: 65px;
-    background: #77718a;
+.announcements {
+  left: 63.5%;
+  top: 4.8%;
+  width: 11%;
+  height: 5%;
 }
 
-.campus-logo {
-    display: flex;
-    align-items: center;
-    text-decoration: none;
-    color: #5720d9;
-    font-size: 30px;
-    font-weight: 800;
-    white-space: nowrap;
+.timings {
+  left: 75.5%;
+  top: 4.8%;
+  width: 6%;
+  height: 5%;
 }
 
-.campus-logo .cap {
-    font-size: 38px;
-    margin-right: 3px;
+.login {
+  left: 83.2%;
+  top: 4.8%;
+  width: 6.5%;
+  height: 5%;
 }
 
-.navbar {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 9px;
+.register {
+  left: 90.2%;
+  top: 4.8%;
+  width: 8%;
+  height: 5%;
 }
 
-.nav-link {
-    text-decoration: none;
-    color: #17142f;
-    font-size: 14px;
-    font-weight: 600;
-    padding: 11px 15px;
-    border-radius: 12px;
-    transition: 0.3s ease;
-    white-space: nowrap;
-}
-
-.nav-link:hover {
-    color: #5720d9;
-    background: #f0eaff;
-}
-
-.nav-link.active {
-    background: #5720d9;
-    color: #ffffff;
-}
-
-.login-btn {
-    border: 1.5px solid #5720d9;
-    color: #5720d9;
-}
-
-.register-btn {
-    background: #5720d9;
-    color: #ffffff;
-}
-
-.register-btn:hover {
-    background: #3e12ad;
-    color: white;
-}
-
-.menu-toggle {
-    display: none;
-    background: #5720d9;
-    color: white;
-    border: none;
-    padding: 9px 13px;
-    border-radius: 8px;
-    font-size: 22px;
-    cursor: pointer;
-}
-
-
-/* ==============================
-   HERO SECTION
-============================== */
-
-.hero {
-    width: 100%;
-    min-height: 330px;
-
-    display: flex;
-    align-items: center;
-
-    position: relative;
-    overflow: hidden;
-
-    background:
-        radial-gradient(
-            ellipse at 20% 0%,
-            #e0d2ff 0%,
-            transparent 45%
-        ),
-        linear-gradient(
-            110deg,
-            #f2edff,
-            #ffffff,
-            #eee7ff
-        );
-
-    border-bottom: 9px solid #cbb1ff;
-    border-radius: 0 0 48% 8%;
-}
-
-.hero-content {
-    width: 43%;
-    padding: 35px 0 40px 5.2%;
-    z-index: 2;
-}
-
-.hero-content h1 {
-    font-size: clamp(36px, 4.2vw, 46px);
-    font-weight: 800;
-    line-height: 1.13;
-    color: #101044;
-    margin-bottom: 13px;
-}
-
-.hero-content h1 span {
-    color: #5720d9;
-}
-
-.hero-content p {
-    max-width: 410px;
-    font-size: 16px;
-    line-height: 1.6;
-    font-weight: 500;
-    margin-bottom: 20px;
-}
-
-.hero-buttons {
-    display: flex;
-    align-items: center;
-    gap: 17px;
-}
-
-.get-started,
-.hero-register {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 9px;
-
-    text-decoration: none;
-    font-size: 16px;
-    font-weight: 700;
-
-    padding: 12px 24px;
-    border-radius: 12px;
-    transition: 0.3s;
-}
+/* Hero Buttons */
 
 .get-started {
-    background: #5720d9;
-    color: white;
-}
-
-.get-started:hover {
-    background: #3910a6;
-    transform: translateY(-2px);
+  left: 5.1%;
+  top: 49.5%;
+  width: 15.5%;
+  height: 6.3%;
 }
 
 .hero-register {
-    border: 1.5px solid #5720d9;
-    color: #5720d9;
-    background: white;
+  left: 22.2%;
+  top: 49.5%;
+  width: 11.8%;
+  height: 6.3%;
 }
 
-.hero-register:hover {
-    background: #5720d9;
-    color: white;
-}
-
-
-/* ==============================
-   HERO COLLEGE IMAGE
-============================== */
-
-.hero-image-container {
-    width: 59%;
-    height: 330px;
-
-    position: absolute;
-    right: 0;
-    top: 0;
-
-    padding-left: 11px;
-    background: linear-gradient(
-        140deg,
-        #782eea,
-        #c39aff
-    );
-
-    border-radius: 50% 0 0 50%;
-    overflow: hidden;
-}
-
-.hero-image {
-    width: 100%;
-    height: 100%;
-    border-radius: 50% 0 0 50%;
-    overflow: hidden;
-}
-
-.hero-image img {
-    width: 100%;
-    height: 100%;
-    display: block;
-    object-fit: cover;
-    object-position: center;
-}
-
-
-/* ==============================
-   FEATURE CARDS
-============================== */
-
-.features {
-    width: 100%;
-    padding: 28px 3.5% 42px;
-
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 17px;
-}
-
-.feature-card {
-    min-height: 137px;
-
-    display: flex;
-    align-items: center;
-    gap: 18px;
-
-    padding: 20px 24px;
-
-    text-decoration: none;
-    color: #101044;
-
-    border-radius: 16px;
-    transition: 0.3s ease;
-}
-
-.feature-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 8px 22px rgba(40, 20, 100, 0.10);
-}
+/* Feature Cards */
 
 .announcement-card {
-    background: #f0eaff;
+  left: 3.5%;
+  top: 66.8%;
+  width: 45.8%;
+  height: 20%;
 }
 
 .timings-card {
-    background: #e5f2fc;
+  left: 50.8%;
+  top: 66.8%;
+  width: 45.8%;
+  height: 20%;
 }
-
-.feature-icon {
-    min-width: 95px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.feature-icon span {
-    font-size: 55px;
-}
-
-.feature-divider {
-    height: 95px;
-    width: 2px;
-    flex-shrink: 0;
-    background: #7350cf;
-}
-
-.feature-content {
-    flex: 1;
-}
-
-.feature-content h2 {
-    font-size: 23px;
-    line-height: 1.15;
-    font-weight: 800;
-    margin-bottom: 7px;
-}
-
-.feature-content p {
-    font-size: 13px;
-    line-height: 1.5;
-    font-weight: 500;
-}
-
-.arrow-circle {
-    width: 35px;
-    height: 35px;
-    min-width: 35px;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    border-radius: 50%;
-    background: #e1d6ff;
-    color: #5720d9;
-    font-size: 20px;
-    font-weight: bold;
-}
-
-.blue-arrow {
-    background: #d0e5ff;
-    color: #0755a5;
-}
-
-
-/* ==============================
-   EXTRA SECTIONS
-============================== */
-
-.extra-section {
-    padding: 60px 20px;
-    text-align: center;
-    background: #f8f6ff;
-    border-top: 1px solid #eee7ff;
-}
-
-.extra-section h2 {
-    font-size: 28px;
-    color: #5720d9;
-    margin-bottom: 12px;
-}
-
-.extra-section p {
-    font-size: 15px;
-    color: #555;
-}
-
-
-/* ==============================
-   FOOTER
-============================== */
-
-footer {
-    padding: 20px;
-    text-align: center;
-    background: #5720d9;
-    color: white;
-    font-size: 13px;
-}
-
-
-/* ==============================
-   TABLET RESPONSIVE
-============================== */
-
-@media (max-width: 1050px) {
-
-    .header {
-        padding: 10px 18px;
-        flex-wrap: wrap;
-    }
-
-    .college-brand img {
-        width: 75px;
-    }
-
-    .college-info h2 {
-        font-size: 23px;
-    }
-
-    .campus-logo {
-        font-size: 24px;
-    }
-
-    .navbar {
-        gap: 3px;
-    }
-
-    .nav-link {
-        padding: 10px;
-        font-size: 12px;
-    }
-
-    .feature-card {
-        padding: 16px;
-        gap: 12px;
-    }
-
-    .feature-content h2 {
-        font-size: 19px;
-    }
-}
-
-
-/* ==============================
-   MOBILE RESPONSIVE
-============================== */
-
-@media (max-width: 750px) {
-
-    .header {
-        min-height: auto;
-        padding: 12px 18px;
-        justify-content: space-between;
-    }
-
-    .brand-divider {
-        display: none;
-    }
-
-    .college-brand img {
-        width: 65px;
-        height: 65px;
-    }
-
-    .college-info h2 {
-        font-size: 20px;
-    }
-
-    .college-info p {
-        font-size: 10px;
-    }
-
-    .campus-logo {
-        font-size: 21px;
-    }
-
-    .campus-logo .cap {
-        font-size: 26px;
-    }
-
-    .menu-toggle {
-        display: block;
-    }
-
-    .navbar {
-        display: none;
-        position: absolute;
-        top: 100%;
-        left: 0;
-        width: 100%;
-
-        background: white;
-        padding: 15px;
-
-        flex-direction: column;
-        align-items: stretch;
-
-        box-shadow: 0 8px 15px rgba(0,0,0,0.1);
-    }
-
-    .navbar.show {
-        display: flex;
-    }
-
-    .nav-link {
-        text-align: center;
-        font-size: 14px;
-    }
-
-    .hero {
-        flex-direction: column;
-        border-radius: 0 0 35px 35px;
-        min-height: auto;
-    }
-
-    .hero-content {
-        width: 100%;
-        padding: 35px 22px;
-    }
-
-    .hero-content h1 {
-        font-size: 38px;
-    }
-
-    .hero-content p {
-        font-size: 15px;
-    }
-
-    .hero-image-container {
-        position: relative;
-        width: 100%;
-        height: 250px;
-        border-radius: 45% 0 0 0;
-    }
-
-    .hero-image {
-        border-radius: 45% 0 0 0;
-    }
-
-    .features {
-        grid-template-columns: 1fr;
-        padding: 25px 18px;
-    }
-
-    .feature-card {
-        min-height: 130px;
-    }
-}
-
-
-/* ==============================
-   SMALL MOBILE
-============================== */
-
-@media (max-width: 420px) {
-
-    .header {
-        flex-wrap: wrap;
-    }
-
-    .campus-logo {
-        order: 3;
-        width: 100%;
-        justify-content: center;
-    }
-
-    .college-info p {
-        font-size: 9px;
-    }
-
-    .hero-content h1 {
-        font-size: 34px;
-    }
-
-    .hero-buttons {
-        gap: 10px;
-    }
-
-    .get-started,
-    .hero-register {
-        padding: 11px 15px;
-        font-size: 14px;
-    }
-
-    .feature-card {
-        padding: 13px;
-        gap: 9px;
-    }
-
-    .feature-icon {
-        min-width: 45px;
-    }
-
-    .feature-icon span {
-        font-size: 35px;
-    }
-
-    .feature-divider {
-        height: 85px;
-    }
-
-    .feature-content h2 {
-        font-size: 17px;
-    }
-
-    .feature-content p {
-        font-size: 11px;
-    }
-
-    .arrow-circle {
-        width: 28px;
-        height: 28px;
-        min-width: 28px;
-        font-size: 15px;
-    }
-}
-
