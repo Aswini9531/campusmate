@@ -1,196 +1,362 @@
-```javascript
-// SAVE AND LOAD DATA
-let tasks = JSON.parse(localStorage.getItem("lifecraftTasks")) || [];
+// CampusFind browser-only demo.
+// Accounts and reports are stored in localStorage.
+// Do not use real passwords or sensitive information.
 
-let studySessions =
-    JSON.parse(localStorage.getItem("lifecraftStudy")) || [];
+let currentUser = JSON.parse(
+  sessionStorage.getItem("campusCurrentUser") || "null"
+);
 
-function saveTasks() {
-    localStorage.setItem("lifecraftTasks", JSON.stringify(tasks));
+const get = id => document.getElementById(id);
+
+function readData(key) {
+  try {
+    return JSON.parse(localStorage.getItem(key) || "[]");
+  } catch {
+    return [];
+  }
 }
 
-function saveStudy() {
-    localStorage.setItem("lifecraftStudy", JSON.stringify(studySessions));
+function saveData(key, data) {
+  localStorage.setItem(key, JSON.stringify(data));
 }
 
-// TASK MANAGER
-function addTask() {
-    const input = document.getElementById("taskInput");
-    const task = input.value.trim();
+function notify(message) {
+  const toast = get("toast");
+  toast.textContent = message;
+  toast.classList.add("show");
 
-    if (!task) {
-        alert("Please enter a task!");
-        return;
+  clearTimeout(window.toastTimer);
+
+  window.toastTimer = setTimeout(() => {
+    toast.classList.remove("show");
+  }, 3500);
+}
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[char]);
+}
+
+function showPage(page) {
+  if (["report", "dashboard"].includes(page) && !currentUser) {
+    notify("Please login first 💜");
+    page = "login";
+  }
+
+  document.querySelectorAll(".page").forEach(section => {
+    section.classList.remove("active");
+  });
+
+  get(page).classList.add("active");
+  window.scrollTo(0, 0);
+
+  if (page === "explore") renderItems();
+  if (page === "dashboard") renderDashboard();
+}
+
+function openReport(type) {
+  if (!currentUser) {
+    notify("Please login to report an item 💖");
+    showPage("login");
+    return;
+  }
+
+  get("itemType").value = type;
+  showPage("report");
+}
+
+function updateUserUI() {
+  get("guestButtons").hidden = Boolean(currentUser);
+  get("userButtons").hidden = !currentUser;
+
+  if (currentUser) {
+    get("welcomeUser").textContent = "🌸 " + currentUser.name;
+    get("dashboardName").textContent =
+      "Hello, " + currentUser.name + "! 💖";
+  }
+}
+
+// REGISTER
+get("registerForm").addEventListener("submit", event => {
+  event.preventDefault();
+
+  const name = get("regName").value.trim();
+  const email = get("regEmail").value.trim().toLowerCase();
+  const password = get("regPassword").value;
+
+  if (!name || !email || password.length < 8) {
+    notify("Please enter valid details.");
+    return;
+  }
+
+  const users = readData("campusUsers");
+
+  if (users.some(user => user.email === email)) {
+    notify("Email already registered! Please login 💜");
+    return;
+  }
+
+  const user = {
+    id: crypto.randomUUID(),
+    name,
+    email,
+    password
+  };
+
+  users.push(user);
+
+  try {
+    saveData("campusUsers", users);
+  } catch {
+    notify("Unable to save account in this browser.");
+    return;
+  }
+
+  // Demo-only authentication.
+  currentUser = {
+    id: user.id,
+    name: user.name,
+    email: user.email
+  };
+
+  sessionStorage.setItem(
+    "campusCurrentUser",
+    JSON.stringify(currentUser)
+  );
+
+  get("registerForm").reset();
+  updateUserUI();
+  notify("Registration successful! 🎉");
+  showPage("dashboard");
+});
+
+// LOGIN
+get("loginForm").addEventListener("submit", event => {
+  event.preventDefault();
+
+  const email = get("loginEmail").value.trim().toLowerCase();
+  const password = get("loginPassword").value;
+
+  const users = readData("campusUsers");
+
+  const user = users.find(
+    account => account.email === email &&
+               account.password === password
+  );
+
+  if (!user) {
+    notify("Incorrect email or password!");
+    return;
+  }
+
+  currentUser = {
+    id: user.id,
+    name: user.name,
+    email: user.email
+  };
+
+  sessionStorage.setItem(
+    "campusCurrentUser",
+    JSON.stringify(currentUser)
+  );
+
+  get("loginForm").reset();
+  updateUserUI();
+  notify("Welcome back! 💖");
+  showPage("dashboard");
+});
+
+// LOGOUT
+function logout() {
+  currentUser = null;
+  sessionStorage.removeItem("campusCurrentUser");
+
+  updateUserUI();
+  notify("Logged out successfully 🌸");
+  showPage("home");
+}
+
+// REPORT ITEM
+get("reportForm").addEventListener("submit", async event => {
+  event.preventDefault();
+
+  if (!currentUser) {
+    showPage("login");
+    return;
+  }
+
+  const photoFile = get("itemPhoto").files[0];
+  let photo = "";
+
+  if (photoFile) {
+    if (!photoFile.type.startsWith("image/")) {
+      notify("Please choose an image.");
+      return;
     }
 
-    tasks.push({
-        id: Date.now() + Math.random(),
-        text: task
-    });
-
-    saveTasks();
-    input.value = "";
-    renderTasks();
-}
-
-function renderTasks() {
-    const list = document.getElementById("taskList");
-    list.innerHTML = "";
-
-    tasks.forEach(task => {
-        const li = document.createElement("li");
-        const span = document.createElement("span");
-        const button = document.createElement("button");
-
-        span.textContent = "🌟 " + task.text;
-        button.textContent = "Done ✓";
-
-        button.onclick = function() {
-            tasks = tasks.filter(t => t.id !== task.id);
-            saveTasks();
-            renderTasks();
-        };
-
-        li.append(span, button);
-        list.appendChild(li);
-    });
-}
-
-// STUDY PLANNER
-function addStudySession() {
-    const subject = document.getElementById("subject").value;
-    const topic = document.getElementById("topic").value.trim();
-    const date = document.getElementById("studyDate").value;
-    const time = document.getElementById("studyTime").value;
-
-    if (!subject || !topic || !date || !time) {
-        alert("Please fill in all study session details!");
-        return;
+    if (photoFile.size > 1024 * 1024) {
+      notify("Please choose an image smaller than 1 MB.");
+      return;
     }
 
-    studySessions.push({
-        id: Date.now() + Math.random(),
-        subject: subject,
-        topic: topic,
-        date: date,
-        time: time,
-        completed: false
+    photo = await new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(reader.result);
+      reader.onerror = reject;
+      reader.readAsDataURL(photoFile);
     });
+  }
 
-    saveStudy();
+  const item = {
+    id: crypto.randomUUID(),
+    userId: currentUser.id,
+    reporter: currentUser.name,
+    type: get("itemType").value,
+    name: get("itemName").value.trim(),
+    category: get("itemCategory").value,
+    location: get("itemLocation").value.trim(),
+    description: get("itemDescription").value.trim(),
+    photo,
+    status: "Open",
+    date: new Date().toLocaleString()
+  };
 
-    document.getElementById("subject").value = "";
-    document.getElementById("topic").value = "";
-    document.getElementById("studyDate").value = "";
-    document.getElementById("studyTime").value = "";
+  if (!item.name || !item.location || !item.description ||
+      !item.category) {
+    notify("Please fill all required fields.");
+    return;
+  }
 
-    renderStudySessions();
+  const items = readData("campusItems");
+  items.unshift(item);
+
+  try {
+    saveData("campusItems", items);
+  } catch {
+    notify("Storage is full. Try a smaller photo.");
+    return;
+  }
+
+  get("reportForm").reset();
+  notify("Your report was submitted! 🌸");
+  showPage("explore");
+});
+
+// CREATE ITEM CARD
+function itemCard(item, mine = false) {
+  const image = item.photo
+    ? `<img class="item-image" src="${escapeHTML(item.photo)}"
+         alt="Item photo">`
+    : `<div class="placeholder">🎒</div>`;
+
+  const returned = item.status === "Returned";
+
+  return `
+    <div class="card">
+      ${image}
+
+      <span class="tag ${returned ? "returned" :
+        item.type === "Lost" ? "lost" : "found"}">
+        ${returned ? "✅ Returned" : escapeHTML(item.type)}
+      </span>
+
+      <h3>${escapeHTML(item.name)}</h3>
+
+      <p>🗂️ ${escapeHTML(item.category)}</p>
+      <p>📍 ${escapeHTML(item.location)}</p>
+      <p>💬 ${escapeHTML(item.description)}</p>
+      <p>👤 ${escapeHTML(item.reporter)}</p>
+      <p>🕒 ${escapeHTML(item.date)}</p>
+
+      ${mine && !returned ? `
+        <button class="btn purple return-button"
+                data-id="${escapeHTML(item.id)}">
+          ✅ Mark as Returned
+        </button>
+      ` : ""}
+    </div>
+  `;
 }
 
-function renderStudySessions() {
-    const list = document.getElementById("studyList");
-    list.innerHTML = "";
+// EXPLORE ITEMS
+function renderItems() {
+  const items = readData("campusItems");
+  const search = get("searchInput").value.toLowerCase().trim();
+  const filter = get("filterType").value;
 
-    if (studySessions.length === 0) {
-        list.innerHTML =
-            '<p class="empty">No study sessions yet. Add one above!</p>';
-    }
+  const filtered = items.filter(item => {
+    const matchesType = filter === "All" || item.type === filter;
 
-    studySessions.sort((a, b) => {
-        return (a.date + a.time).localeCompare(b.date + b.time);
-    });
+    const searchable = [
+      item.name,
+      item.location,
+      item.category,
+      item.description
+    ].join(" ").toLowerCase();
 
-    studySessions.forEach(session => {
-        const item = document.createElement("div");
+    return matchesType && searchable.includes(search);
+  });
 
-        item.className = "study-item";
-
-        if (session.completed) {
-            item.classList.add("completed");
-        }
-
-        const title = document.createElement("h4");
-        title.textContent = "📚 " + session.subject;
-
-        const topic = document.createElement("p");
-        topic.textContent = "📝 Topic: " + session.topic;
-
-        const date = document.createElement("p");
-        date.textContent = "📅 Date: " + session.date;
-
-        const time = document.createElement("p");
-        time.textContent = "⏰ Time: " + session.time;
-
-        const status = document.createElement("p");
-        status.textContent = session.completed
-            ? "✅ Completed"
-            : "⏳ Not completed";
-
-        const doneButton = document.createElement("button");
-        doneButton.className = "done-btn";
-        doneButton.textContent = session.completed
-            ? "Undo"
-            : "Mark Complete";
-
-        doneButton.onclick = function() {
-            session.completed = !session.completed;
-            saveStudy();
-            renderStudySessions();
-        };
-
-        const deleteButton = document.createElement("button");
-        deleteButton.className = "delete-btn";
-        deleteButton.textContent = "Delete";
-
-        deleteButton.onclick = function() {
-            if (confirm("Delete this study session?")) {
-                studySessions = studySessions.filter(
-                    s => s.id !== session.id
-                );
-
-                saveStudy();
-                renderStudySessions();
-            }
-        };
-
-        item.append(
-            title,
-            topic,
-            date,
-            time,
-            status,
-            doneButton,
-            deleteButton
-        );
-
-        list.appendChild(item);
-    });
-
-    updateStats();
+  get("itemsContainer").innerHTML = filtered.length
+    ? filtered.map(item => itemCard(item)).join("")
+    : `<div class="empty">🌸 No items found yet!</div>`;
 }
 
-// PROGRESS DASHBOARD
-function updateStats() {
-    const total = studySessions.length;
+// DASHBOARD
+function renderDashboard() {
+  if (!currentUser) return;
 
-    const completed = studySessions.filter(
-        session => session.completed
-    ).length;
+  const items = readData("campusItems");
 
-    const percentage = total === 0
-        ? 0
-        : Math.round((completed / total) * 100);
+  const myItems = items.filter(
+    item => item.userId === currentUser.id
+  );
 
-    document.getElementById("totalSessions").textContent = total;
-
-    document.getElementById("completedSessions").textContent =
-        completed;
-
-    document.getElementById("progress").textContent =
-        percentage + "%";
+  get("myReports").innerHTML = myItems.length
+    ? myItems.map(item => itemCard(item, true)).join("")
+    : `<div class="empty">🎒 You haven't reported any items yet!</div>`;
 }
 
-// LOAD SAVED DATA WHEN WEBSITE OPENS
-renderTasks();
-renderStudySessions();
-```
+// MARK RETURNED
+function markReturned(id) {
+  const items = readData("campusItems");
+
+  const item = items.find(
+    entry => entry.id === id &&
+             currentUser &&
+             entry.userId === currentUser.id
+  );
+
+  if (!item) {
+    notify("You can only update your own reports.");
+    return;
+  }
+
+  item.status = "Returned";
+
+  try {
+    saveData("campusItems", items);
+    notify("Item marked as returned! 🎉");
+    renderDashboard();
+  } catch {
+    notify("Could not save the update.");
+  }
+}
+
+get("myReports").addEventListener("click", event => {
+  const button = event.target.closest(".return-button");
+
+  if (button) {
+    markReturned(button.dataset.id);
+  }
+});
+
+get("searchInput").addEventListener("input", renderItems);
+get("filterType").addEventListener("change", renderItems);
+
+updateUserUI();
