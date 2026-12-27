@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CampusFind 💖</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="logo">🎒 Campus<span>Find</span></div>
+
+  <nav>
+    <button onclick="showPage('home')">🏠 Home</button>
+    <button onclick="showPage('explore')">🔍 Explore</button>
+    <button onclick="showPage('announcements')">📢 Announcements</button>
+    <button onclick="showPage('dashboard')">👤 Dashboard</button>
+  </nav>
+
+  <div id="guestButtons">
+    <button class="btn purple" onclick="showPage('login')">Login</button>
+    <button class="btn pink" onclick="showPage('register')">Sign Up ✨</button>
+  </div>
+
+  <div id="userButtons" hidden>
+    <span id="welcomeUser"></span>
+    <button class="btn purple" onclick="logout()">Logout</button>
+  </div>
+</header>
+
+<main>
+
+<!-- HOME -->
+<section id="home" class="page active">
+
+  <div class="hero">
+    <div>
+      <span class="badge">✨ Your Campus, Your Community ✨</span>
+
+      <h1>Lost Something?<br>
+        <span>Let's Find It! 💖</span>
+      </h1>
+
+      <p>
+        Your cute little helper for finding lost treasures
+        around campus. Report, search, connect, and spread smiles! 🌈
+      </p>
+
+      <div class="buttons">
+        <button class="btn pink" onclick="openReport('Lost')">
+          🔍 I Lost Something
+        </button>
+
+        <button class="btn purple" onclick="openReport('Found')">
+          🎒 I Found Something
+        </button>
+      </div>
+    </div>
+
+    <div class="hero-emoji">🎒💖</div>
+  </div>
+
+  <h2 class="title">What Would You Like To Do? 🌷</h2>
+
+  <div class="cards">
+
+    <div class="card">
+      <div class="emoji">🔍</div>
+      <h3>Lost Something?</h3>
+      <p>Report your missing belongings.</p>
+      <button onclick="openReport('Lost')">Report Lost →</button>
+    </div>
+
+    <div class="card">
+      <div class="emoji">🎒</div>
+      <h3>Found Something?</h3>
+      <p>Help someone find their belongings.</p>
+      <button onclick="openReport('Found')">Report Found →</button>
+    </div>
+
+    <div class="card">
+      <div class="emoji">📢</div>
+      <h3>Announcements</h3>
+      <p>Stay updated with college notices.</p>
+      <button onclick="showPage('announcements')">View Notices →</button>
+    </div>
+
+    <div class="card">
+      <div class="emoji">💌</div>
+      <h3>Explore Items</h3>
+      <p>Search lost and found items.</p>
+      <button onclick="showPage('explore')">Explore →</button>
+    </div>
+
+  </div>
+
+  <div class="quote">
+    💕 Small acts of kindness make a big difference.
+  </div>
+
+</section>
+
+<!-- REGISTER -->
+<section id="register" class="page">
+  <div class="form-box">
+    <div class="form-icon">🌸</div>
+    <h2>Create Account</h2>
+    <p>Join our CampusFind family! 💖</p>
+
+    <form id="registerForm">
+      <label>👤 Full Name</label>
+      <input id="regName" required placeholder="Enter your name">
+
+      <label>📧 Email</label>
+      <input id="regEmail" type="email" required placeholder="Enter email">
+
+      <label>🔐 Password</label>
+      <input id="regPassword" type="password" minlength="8"
+             required placeholder="At least 8 characters">
+
+      <button class="btn pink full" type="submit">
+        Register ✨
+      </button>
+    </form>
+
+    <p>Already have an account?
+      <a href="#" onclick="showPage('login');return false;">Login</a>
+    </p>
+  </div>
+</section>
+
+<!-- LOGIN -->
+<section id="login" class="page">
+  <div class="form-box">
+    <div class="form-icon">💜</div>
+    <h2>Welcome Back!</h2>
+    <p>Login to your account 🌈</p>
+
+    <form id="loginForm">
+      <label>📧 Email</label>
+      <input id="loginEmail" type="email" required placeholder="Enter email">
+
+      <label>🔑 Password</label>
+      <input id="loginPassword" type="password" required
+             placeholder="Enter password">
+
+      <button class="btn purple full" type="submit">
+        Login 💖
+      </button>
+    </form>
+
+    <p>Don't have an account?
+      <a href="#" onclick="showPage('register');return false;">Register</a>
+    </p>
+  </div>
+</section>
+
+<!-- REPORT ITEM -->
+<section id="report" class="page">
+  <div class="form-box wide">
+    <div class="form-icon">📝</div>
+    <h2>Report an Item</h2>
+    <p>Help your campus community! 💕</p>
+
+    <form id="reportForm">
+
+      <label>🎯 Report Type</label>
+      <select id="itemType" required>
+        <option value="Lost">🔍 Lost Item</option>
+        <option value="Found">🎒 Found Item</option>
+      </select>
+
+      <label>✨ Item Name</label>
+      <input id="itemName" required maxlength="100"
+             placeholder="Example: Blue Water Bottle">
+
+      <label>🗂️ Category</label>
+      <select id="itemCategory" required>
+        <option value="">Select Category</option>
+        <option>📱 Electronics</option>
+        <option>📚 Books</option>
+        <option>🔑 Keys</option>
+        <option>🎒 Bags</option>
+        <option>💳 ID Cards</option>
+        <option>💍 Accessories</option>
+        <option>🧸 Others</option>
+      </select>
+
+      <label>📍 Location</label>
+      <input id="itemLocation" required maxlength="100"
+             placeholder="Example: College Library">
+
+      <label>💬 Description</label>
+      <textarea id="itemDescription" required maxlength="1000"
+                placeholder="Describe your item..."></textarea>
+
+      <label>📸 Upload Photo</label>
+      <input id="itemPhoto" type="file" accept="image/*">
+
+      <button class="btn pink full" type="submit">
+        Submit Report 💖
+      </button>
+    </form>
+  </div>
+</section>
+
+<!-- EXPLORE -->
+<section id="explore" class="page">
+  <h2 class="title">🔍 Lost & Found Corner</h2>
+  <p class="subtitle">Let's reunite people with their belongings! 💕</p>
+
+  <div class="search-area">
+    <input id="searchInput" placeholder="🔍 Search items...">
+
+    <select id="filterType">
+      <option value="All">All Items</option>
+      <option value="Lost">Lost</option>
+      <option value="Found">Found</option>
+    </select>
+
+    <button class="btn pink" onclick="openReport('Lost')">
+      + Report Item
+    </button>
+  </div>
+
+  <div id="itemsContainer" class="cards"></div>
+</section>
+
+<!-- ANNOUNCEMENTS -->
+<section id="announcements" class="page">
+  <h2 class="title">📢 College Announcements</h2>
+  <p class="subtitle">Stay connected with your campus 🌸</p>
+
+  <div class="notice">
+    <h3>🎉 Welcome to CampusFind!</h3>
+    <p>
+      Students can report their lost and found belongings here.
+      Let's help each other!
+    </p>
+  </div>
+
+  <div class="notice">
+    <h3>💡 Campus Safety Reminder</h3>
+    <p>
+      Please hand valuable found items to your college's
+      designated lost-and-found office.
+    </p>
+  </div>
+
+  <div class="notice">
+    <h3>💖 Be a Campus Hero!</h3>
+    <p>
+      If you find something, report it and help return it
+      to its rightful owner.
+    </p>
+  </div>
+</section>
+
+<!-- DASHBOARD -->
+<section id="dashboard" class="page">
+  <h2 class="title">👤 My Dashboard 💖</h2>
+
+  <div class="dashboard-banner">
+    <h2 id="dashboardName">Hello, Campus Buddy! 🌈</h2>
+    <p>Thank you for making our campus kinder!</p>
+
+    <button class="btn pink" onclick="openReport('Lost')">
+      + Create New Report
+    </button>
+  </div>
+
+  <h2 class="title">📋 My Reports</h2>
+  <div id="myReports" class="cards"></div>
+</section>
+
+</main>
+
+<footer>
+  <h2>🎒 CampusFind 💖</h2>
+  <p>Finding belongings. Spreading smiles. 🌸</p>
+  <p>Made with 💕 for college students</p>
+</footer>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
