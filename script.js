@@ -1,600 +1,196 @@
-/* 🌸 CAMPUSFIND - BEAUTIFUL WEBSITE DESIGN 🌸 */
+```javascript
+// SAVE AND LOAD DATA
+let tasks = JSON.parse(localStorage.getItem("lifecraftTasks")) || [];
 
-/* GENERAL STYLING */
+let studySessions =
+    JSON.parse(localStorage.getItem("lifecraftStudy")) || [];
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+function saveTasks() {
+    localStorage.setItem("lifecraftTasks", JSON.stringify(tasks));
 }
 
-body {
-    font-family: 'Segoe UI', Arial, sans-serif;
-    background: linear-gradient(135deg, #fff0f8, #f1efff, #eafaff);
-    color: #34304c;
-    min-height: 100vh;
+function saveStudy() {
+    localStorage.setItem("lifecraftStudy", JSON.stringify(studySessions));
 }
 
-button,
-input,
-select,
-textarea {
-    font: inherit;
-}
+// TASK MANAGER
+function addTask() {
+    const input = document.getElementById("taskInput");
+    const task = input.value.trim();
 
-button {
-    cursor: pointer;
-    transition: all 0.3s ease;
-}
-
-button:focus-visible,
-input:focus-visible,
-select:focus-visible,
-textarea:focus-visible,
-a:focus-visible {
-    outline: 3px solid #8b5cf6;
-    outline-offset: 3px;
-}
-
-/* 💜 NAVIGATION BAR */
-
-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 15px;
-    flex-wrap: wrap;
-    padding: 20px 5%;
-    background: white;
-    box-shadow: 0 4px 20px #d5c4ef;
-}
-
-.logo {
-    font-size: 26px;
-    font-weight: 900;
-    color: #8b5cf6;
-}
-
-.logo span {
-    color: #f36ca8;
-}
-
-nav {
-    display: flex;
-    gap: 10px;
-    flex-wrap: wrap;
-}
-
-nav button {
-    border: none;
-    background: transparent;
-    padding: 10px;
-    color: #625582;
-    font-weight: bold;
-    border-radius: 12px;
-}
-
-nav button:hover {
-    background: #f5eaff;
-    color: #8b5cf6;
-}
-
-/* 💖 BUTTONS */
-
-.btn {
-    border: none;
-    padding: 13px 22px;
-    border-radius: 14px;
-    color: white;
-    font-weight: bold;
-    box-shadow: 0 6px 18px #a78bfa35;
-}
-
-.btn:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 9px 22px #a78bfa55;
-}
-
-.pink {
-    background: linear-gradient(120deg, #ff80b5, #f45b9e);
-}
-
-.purple {
-    background: linear-gradient(120deg, #a78bfa, #8061e9);
-}
-
-.full {
-    width: 100%;
-    margin-top: 15px;
-}
-
-/* 🌷 WEBSITE PAGES */
-
-.page {
-    display: none;
-    padding: 35px 6%;
-    min-height: 65vh;
-}
-
-.page.active {
-    display: block;
-}
-
-/* 🌈 HOMEPAGE HERO SECTION */
-
-.hero {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 30px;
-    padding: 70px 5%;
-    border-radius: 35px;
-    background: linear-gradient(
-        125deg,
-        #ffe1f1,
-        #e7dfff,
-        #d9f4ff
-    );
-    overflow: hidden;
-}
-
-.hero > div:first-child {
-    max-width: 600px;
-}
-
-.badge {
-    display: inline-block;
-    background: white;
-    color: #9c62d9;
-    padding: 12px 20px;
-    border-radius: 30px;
-    font-weight: bold;
-    box-shadow: 0 5px 15px #c8b6e540;
-}
-
-.hero h1 {
-    font-size: clamp(35px, 5vw, 65px);
-    margin: 25px 0;
-    line-height: 1.2;
-}
-
-.hero h1 span {
-    color: #ed62a6;
-}
-
-.hero p {
-    font-size: 18px;
-    color: #69627e;
-    line-height: 1.8;
-}
-
-.buttons {
-    display: flex;
-    gap: 15px;
-    flex-wrap: wrap;
-    margin-top: 30px;
-}
-
-.hero-emoji {
-    font-size: clamp(80px, 13vw, 150px);
-    animation: float 3s ease-in-out infinite;
-    text-align: center;
-    filter: drop-shadow(0 15px 15px #a78bfa40);
-}
-
-/* ✨ FLOATING ANIMATION */
-
-@keyframes float {
-    0% {
-        transform: translateY(0);
+    if (!task) {
+        alert("Please enter a task!");
+        return;
     }
 
-    50% {
-        transform: translateY(-15px);
+    tasks.push({
+        id: Date.now() + Math.random(),
+        text: task
+    });
+
+    saveTasks();
+    input.value = "";
+    renderTasks();
+}
+
+function renderTasks() {
+    const list = document.getElementById("taskList");
+    list.innerHTML = "";
+
+    tasks.forEach(task => {
+        const li = document.createElement("li");
+        const span = document.createElement("span");
+        const button = document.createElement("button");
+
+        span.textContent = "🌟 " + task.text;
+        button.textContent = "Done ✓";
+
+        button.onclick = function() {
+            tasks = tasks.filter(t => t.id !== task.id);
+            saveTasks();
+            renderTasks();
+        };
+
+        li.append(span, button);
+        list.appendChild(li);
+    });
+}
+
+// STUDY PLANNER
+function addStudySession() {
+    const subject = document.getElementById("subject").value;
+    const topic = document.getElementById("topic").value.trim();
+    const date = document.getElementById("studyDate").value;
+    const time = document.getElementById("studyTime").value;
+
+    if (!subject || !topic || !date || !time) {
+        alert("Please fill in all study session details!");
+        return;
     }
 
-    100% {
-        transform: translateY(0);
-    }
+    studySessions.push({
+        id: Date.now() + Math.random(),
+        subject: subject,
+        topic: topic,
+        date: date,
+        time: time,
+        completed: false
+    });
+
+    saveStudy();
+
+    document.getElementById("subject").value = "";
+    document.getElementById("topic").value = "";
+    document.getElementById("studyDate").value = "";
+    document.getElementById("studyTime").value = "";
+
+    renderStudySessions();
 }
 
-/* 🌸 SECTION TITLES */
+function renderStudySessions() {
+    const list = document.getElementById("studyList");
+    list.innerHTML = "";
 
-.title {
-    text-align: center;
-    color: #7752c8;
-    font-size: clamp(25px, 4vw, 35px);
-    margin: 45px 0 25px;
-}
-
-.subtitle {
-    text-align: center;
-    color: #817891;
-    margin-bottom: 30px;
-}
-
-/* 🎒 FEATURE CARDS */
-
-.cards {
-    display: grid;
-    grid-template-columns: repeat(
-        auto-fit,
-        minmax(min(100%, 240px), 1fr)
-    );
-    gap: 25px;
-}
-
-.card {
-    background: white;
-    padding: 28px;
-    border-radius: 25px;
-    box-shadow: 0 10px 30px #ab93d328;
-    transition: all 0.3s ease;
-    overflow-wrap: anywhere;
-}
-
-.card:hover {
-    transform: translateY(-7px);
-    box-shadow: 0 15px 35px #ab93d350;
-}
-
-.emoji {
-    font-size: 45px;
-    margin-bottom: 15px;
-}
-
-.card h3 {
-    color: #7251bd;
-    margin-bottom: 12px;
-}
-
-.card p {
-    color: #797187;
-    line-height: 1.7;
-    margin-bottom: 15px;
-}
-
-.card button {
-    border: none;
-    background: transparent;
-    color: #ed62a6;
-    font-weight: bold;
-    padding: 10px 0;
-}
-
-.card button:hover {
-    color: #8b5cf6;
-}
-
-/* 💕 INSPIRATIONAL QUOTE */
-
-.quote {
-    text-align: center;
-    padding: 35px;
-    margin-top: 45px;
-    background: #ffffffb0;
-    border-radius: 25px;
-    font-size: 21px;
-    color: #b65f9e;
-}
-
-/* 🔐 LOGIN AND REGISTRATION FORMS */
-
-.form-box {
-    max-width: 460px;
-    margin: 25px auto;
-    background: white;
-    padding: 35px;
-    border-radius: 30px;
-    box-shadow: 0 15px 40px #a78bfa30;
-    text-align: center;
-}
-
-.form-box.wide {
-    max-width: 650px;
-}
-
-.form-icon {
-    font-size: 55px;
-}
-
-.form-box h2 {
-    color: #855bd0;
-    margin: 15px 0;
-}
-
-.form-box p {
-    color: #817891;
-    margin: 15px 0;
-}
-
-form {
-    text-align: left;
-    margin-top: 25px;
-}
-
-label {
-    display: block;
-    margin: 16px 0 8px;
-    font-weight: bold;
-    color: #625582;
-}
-
-input,
-select,
-textarea {
-    width: 100%;
-    padding: 14px;
-    border: 2px solid #eee6fa;
-    border-radius: 13px;
-    background: #fcfaff;
-    color: #34304c;
-}
-
-input:focus,
-select:focus,
-textarea:focus {
-    border-color: #a78bfa;
-    background: white;
-}
-
-textarea {
-    min-height: 120px;
-    resize: vertical;
-}
-
-.form-box a {
-    color: #e65b9b;
-    font-weight: bold;
-    text-decoration: none;
-}
-
-.form-box a:hover {
-    text-decoration: underline;
-}
-
-/* 🔍 SEARCH AREA */
-
-.search-area {
-    display: flex;
-    gap: 15px;
-    flex-wrap: wrap;
-    margin: 25px 0;
-}
-
-.search-area input {
-    flex: 2;
-    min-width: 180px;
-}
-
-.search-area select {
-    flex: 1;
-    min-width: 120px;
-}
-
-/* 📸 LOST AND FOUND ITEM IMAGES */
-
-.item-image {
-    width: 100%;
-    height: 180px;
-    object-fit: cover;
-    border-radius: 18px;
-    margin-bottom: 15px;
-}
-
-.placeholder {
-    display: grid;
-    place-items: center;
-    height: 180px;
-    background: linear-gradient(120deg, #ffe4f1, #e5e0ff);
-    border-radius: 18px;
-    font-size: 65px;
-    margin-bottom: 15px;
-}
-
-/* 🏷️ ITEM STATUS TAGS */
-
-.tag {
-    display: inline-block;
-    padding: 7px 14px;
-    border-radius: 30px;
-    font-size: 13px;
-    font-weight: bold;
-    margin-bottom: 12px;
-}
-
-.lost {
-    background: #ffe0eb;
-    color: #d74786;
-}
-
-.found {
-    background: #d9f7ef;
-    color: #13866d;
-}
-
-.returned {
-    background: #e8e4ff;
-    color: #6851b5;
-}
-
-/* 📢 ANNOUNCEMENTS */
-
-.notice {
-    max-width: 800px;
-    margin: 20px auto;
-    background: white;
-    padding: 28px;
-    border-radius: 22px;
-    border-left: 6px solid #f48cb9;
-    box-shadow: 0 8px 25px #b6a0d526;
-    transition: all 0.3s ease;
-}
-
-.notice:hover {
-    transform: translateY(-4px);
-}
-
-.notice h3 {
-    color: #7752c8;
-    margin-bottom: 12px;
-}
-
-.notice p {
-    color: #716981;
-    line-height: 1.7;
-}
-
-/* 👤 STUDENT DASHBOARD */
-
-.dashboard-banner {
-    text-align: center;
-    background: linear-gradient(120deg, #f9d8ef, #dfd6ff);
-    padding: 45px;
-    border-radius: 30px;
-}
-
-.dashboard-banner h2 {
-    color: #7653bf;
-}
-
-.dashboard-banner p {
-    margin: 15px;
-    color: #716981;
-}
-
-.empty {
-    text-align: center;
-    background: white;
-    border-radius: 20px;
-    padding: 35px;
-    color: #817891;
-    grid-column: 1 / -1;
-}
-
-/* 🌸 FOOTER */
-
-footer {
-    text-align: center;
-    padding: 35px;
-    background: white;
-    color: #82768f;
-    margin-top: 40px;
-}
-
-footer h2 {
-    color: #8b5cf6;
-    margin-bottom: 10px;
-}
-
-footer p {
-    margin: 8px;
-}
-
-/* 💬 NOTIFICATION MESSAGE */
-
-#toast {
-    display: none;
-    position: fixed;
-    bottom: 25px;
-    right: 20px;
-    max-width: min(350px, 90vw);
-    background: #7653bf;
-    color: white;
-    padding: 15px 22px;
-    border-radius: 15px;
-    box-shadow: 0 8px 25px #0002;
-    z-index: 100;
-}
-
-#toast.show {
-    display: block;
-}
-
-/* HIDE ELEMENTS */
-
-[hidden] {
-    display: none !important;
-}
-
-/* 📱 MOBILE RESPONSIVE DESIGN */
-
-@media (max-width: 760px) {
-
-    header {
-        justify-content: center;
+    if (studySessions.length === 0) {
+        list.innerHTML =
+            '<p class="empty">No study sessions yet. Add one above!</p>';
     }
 
-    nav {
-        justify-content: center;
-    }
+    studySessions.sort((a, b) => {
+        return (a.date + a.time).localeCompare(b.date + b.time);
+    });
 
-    .hero {
-        flex-direction: column;
-        text-align: center;
-        padding: 45px 20px;
-    }
+    studySessions.forEach(session => {
+        const item = document.createElement("div");
 
-    .buttons {
-        justify-content: center;
-    }
+        item.className = "study-item";
 
-    .page {
-        padding: 20px 4%;
-    }
+        if (session.completed) {
+            item.classList.add("completed");
+        }
 
-    .form-box {
-        padding: 24px;
-    }
+        const title = document.createElement("h4");
+        title.textContent = "📚 " + session.subject;
 
-    .dashboard-banner {
-        padding: 25px;
-    }
+        const topic = document.createElement("p");
+        topic.textContent = "📝 Topic: " + session.topic;
 
-    .hero-emoji {
-        font-size: 90px;
-    }
+        const date = document.createElement("p");
+        date.textContent = "📅 Date: " + session.date;
 
-    .quote {
-        font-size: 17px;
-        padding: 25px;
-    }
+        const time = document.createElement("p");
+        time.textContent = "⏰ Time: " + session.time;
+
+        const status = document.createElement("p");
+        status.textContent = session.completed
+            ? "✅ Completed"
+            : "⏳ Not completed";
+
+        const doneButton = document.createElement("button");
+        doneButton.className = "done-btn";
+        doneButton.textContent = session.completed
+            ? "Undo"
+            : "Mark Complete";
+
+        doneButton.onclick = function() {
+            session.completed = !session.completed;
+            saveStudy();
+            renderStudySessions();
+        };
+
+        const deleteButton = document.createElement("button");
+        deleteButton.className = "delete-btn";
+        deleteButton.textContent = "Delete";
+
+        deleteButton.onclick = function() {
+            if (confirm("Delete this study session?")) {
+                studySessions = studySessions.filter(
+                    s => s.id !== session.id
+                );
+
+                saveStudy();
+                renderStudySessions();
+            }
+        };
+
+        item.append(
+            title,
+            topic,
+            date,
+            time,
+            status,
+            doneButton,
+            deleteButton
+        );
+
+        list.appendChild(item);
+    });
+
+    updateStats();
 }
 
-/* 🌷 SMALL MOBILE SCREENS */
+// PROGRESS DASHBOARD
+function updateStats() {
+    const total = studySessions.length;
 
-@media (max-width: 400px) {
+    const completed = studySessions.filter(
+        session => session.completed
+    ).length;
 
-    .logo {
-        font-size: 23px;
-    }
+    const percentage = total === 0
+        ? 0
+        : Math.round((completed / total) * 100);
 
-    nav button {
-        font-size: 13px;
-        padding: 8px;
-    }
+    document.getElementById("totalSessions").textContent = total;
 
-    .btn {
-        padding: 11px 16px;
-        font-size: 14px;
-    }
+    document.getElementById("completedSessions").textContent =
+        completed;
 
-    .hero h1 {
-        font-size: 34px;
-    }
-
-    .card {
-        padding: 22px;
-    }
+    document.getElementById("progress").textContent =
+        percentage + "%";
 }
 
-/* ✨ ACCESSIBILITY */
-
-@media (prefers-reduced-motion: reduce) {
-    *,
-    *::before,
-    *::after {
-        animation-duration: 0.01ms !important;
-        transition-duration: 0.01ms !important;
-    }
-}
+// LOAD SAVED DATA WHEN WEBSITE OPENS
+renderTasks();
+renderStudySessions();
+```
