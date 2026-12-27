@@ -453,3 +453,136 @@ footer p {
     padding: 24px;
   }
 }
+/* 🌈 COLORFUL CAMPUSFIND BACKGROUND */
+
+body {
+    background: linear-gradient(
+        135deg,
+        #ffb6d9 0%,
+        #e0c3fc 35%,
+        #b8e7ff 70%,
+        #ffe6a7 100%
+    ) !important;
+
+    background-attachment: fixed;
+    min-height: 100vh;
+}
+
+/* 💖 COLORFUL NAVIGATION */
+
+header {
+    background: linear-gradient(
+        90deg,
+        #ff8ac4,
+        #a78bfa,
+        #79d5ff
+    ) !important;
+
+    border-radius: 0 0 25px 25px;
+}
+
+.logo,
+.logo span {
+    color: white !important;
+}
+
+nav button {
+    color: white !important;
+}
+
+nav button:hover {
+    background: #ffffff40;
+}
+
+/* 🌸 BEAUTIFUL HOMEPAGE */
+
+.hero {
+    background: linear-gradient(
+        120deg,
+        #ffd1e8,
+        #d8c5ff,
+        #bdeaff
+    ) !important;
+
+    border: 3px solid white;
+    box-shadow: 0 15px 40px #a78bfa60;
+}
+
+/* ✨ CUTE GLASS CARDS */
+
+.card {
+    background: rgba(255, 255, 255, 0.85) !important;
+
+    backdrop-filter: blur(12px);
+
+    border: 2px solid white;
+
+    box-shadow: 0 10px 30px #8b5cf640;
+}
+
+.card:hover {
+    transform: translateY(-8px) scale(1.02);
+}
+
+/* 🎀 COLORFUL HEADINGS */
+
+.title {
+    color: #8039c9 !important;
+    text-shadow: 2px 2px 5px #ffffff90;
+}
+
+/* 💜 BEAUTIFUL FORMS */
+
+.form-box {
+    background: linear-gradient(
+        145deg,
+        #ffffff,
+        #fff0fa,
+        #f2eaff
+    ) !important;
+
+    border: 3px solid white;
+    box-shadow: 0 15px 40px #9b75d050;
+}
+
+/* 🌷 DASHBOARD */
+
+.dashboard-banner {
+    background: linear-gradient(
+        120deg,
+        #ffb6d9,
+        #d3baff,
+        #a9e8ff
+    ) !important;
+
+    border: 3px solid white;
+}
+
+/* 📢 ANNOUNCEMENTS */
+
+.notice {
+    background: linear-gradient(
+        120deg,
+        #ffffff,
+        #fff0fa
+    ) !important;
+
+    border-left: 7px solid #ff69b4;
+}
+
+/* 💕 FOOTER */
+
+footer {
+    background: linear-gradient(
+        90deg,
+        #ff9ccc,
+        #a78bfa,
+        #83d9ff
+    ) !important;
+
+    color: white !important;
+}
+
+footer h2 {
+    color: white !important;
+}
